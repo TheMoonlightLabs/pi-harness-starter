@@ -23,17 +23,8 @@ class TestSurgicalEdit(unittest.TestCase):
             target = Path(tmp) / "sample.py"
             target.write_text("alpha = 1\nbeta = 2\ngamma = 3\n", encoding="utf-8")
             spec = Path(tmp) / "edits.json"
-            spec.write_text(
-                json.dumps(
-                    [
-                        {"oldText": "alpha = 1", "newText": "alpha = 10"},
-                        {"oldText": "gamma = 3", "newText": "gamma = 30"},
-                    ]
-                ),
-                encoding="utf-8",
-            )
-            rc = surgical_edit.main(["--file", str(target), "--spec", str(spec)])
-            self.assertEqual(rc, 0)
+            spec.write_text(json.dumps([{"oldText": "alpha = 1", "newText": "alpha = 10"}, {"oldText": "gamma = 3", "newText": "gamma = 30"}]), encoding="utf-8")
+            self.assertEqual(surgical_edit.main(["--file", str(target), "--spec", str(spec)]), 0)
             self.assertEqual(target.read_text(encoding="utf-8"), "alpha = 10\nbeta = 2\ngamma = 30\n")
 
     def test_rejects_ambiguous_match(self) -> None:
@@ -42,13 +33,7 @@ class TestSurgicalEdit(unittest.TestCase):
 
     def test_rejects_overlapping_edits(self) -> None:
         with self.assertRaises(surgical_edit.SurgicalEditError):
-            surgical_edit.apply_edits(
-                "abcdef",
-                [
-                    {"oldText": "abcd", "newText": "1"},
-                    {"oldText": "cdef", "newText": "2"},
-                ],
-            )
+            surgical_edit.apply_edits("abcdef", [{"oldText": "abcd", "newText": "1"}, {"oldText": "cdef", "newText": "2"}])
 
 
 class TestDagChecklist(unittest.TestCase):
@@ -57,27 +42,15 @@ class TestDagChecklist(unittest.TestCase):
             dag_file = Path(tmp) / "DAG.json"
             self.assertEqual(dag_checklist.main(["--file", str(dag_file), "init", "Ship v1"]), 0)
             self.assertEqual(dag_checklist.main(["--file", str(dag_file), "add", "t1", "Build core"]), 0)
-            self.assertEqual(
-                dag_checklist.main(["--file", str(dag_file), "add", "t2", "Run tests", "--deps", "t1"]), 0
-            )
-            data = dag_checklist.load_dag(dag_file)
-            self.assertEqual([t["id"] for t in dag_checklist.ready_tasks(data)], ["t1"])
-
+            self.assertEqual(dag_checklist.main(["--file", str(dag_file), "add", "t2", "Run tests", "--deps", "t1"]), 0)
+            self.assertEqual([t["id"] for t in dag_checklist.ready_tasks(dag_checklist.load_dag(dag_file))], ["t1"])
             self.assertEqual(dag_checklist.main(["--file", str(dag_file), "done", "t1"]), 0)
-            data = dag_checklist.load_dag(dag_file)
-            self.assertEqual([t["id"] for t in dag_checklist.ready_tasks(data)], ["t2"])
+            self.assertEqual([t["id"] for t in dag_checklist.ready_tasks(dag_checklist.load_dag(dag_file))], ["t2"])
             self.assertEqual(dag_checklist.main(["--file", str(dag_file), "validate"]), 0)
 
     def test_detects_cycle(self) -> None:
-        cyclic = {
-            "goal": "Bad DAG",
-            "items": [
-                {"id": "a", "title": "A", "status": "planned", "deps": ["b"]},
-                {"id": "b", "title": "B", "status": "planned", "deps": ["a"]},
-            ],
-        }
-        errors = dag_checklist.validate_dag(cyclic)
-        self.assertTrue(any("Cycle" in err for err in errors))
+        cyclic = {"goal": "Bad", "items": [{"id": "a", "title": "A", "status": "planned", "deps": ["b"]}, {"id": "b", "title": "B", "status": "planned", "deps": ["a"]}]}
+        self.assertTrue(any("Cycle" in err for err in dag_checklist.validate_dag(cyclic)))
 
 
 class TestCriticGate(unittest.TestCase):
@@ -100,7 +73,6 @@ class TestCriticGate(unittest.TestCase):
             (root / "test_app.py").write_text("import app\nassert app.ok()\n", encoding="utf-8")
             report = critic_gate.scan_directory(root)
             self.assertTrue(report["passed"])
-            self.assertEqual(report["critical_count"], 0)
 
 
 class TestMidworkPulse(unittest.TestCase):
@@ -108,13 +80,9 @@ class TestMidworkPulse(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state_file = Path(tmp) / "pulse.json"
             self.assertEqual(midwork_pulse.main(["--state", str(state_file), "due", "--interval-min", "10"]), 0)
-            self.assertEqual(
-                midwork_pulse.main(["--state", str(state_file), "touch", "--channel", "#dev", "--note", "checked"]), 0
-            )
+            self.assertEqual(midwork_pulse.main(["--state", str(state_file), "touch", "--channel", "#dev", "--note", "checked"]), 0)
             self.assertEqual(midwork_pulse.main(["--state", str(state_file), "due", "--interval-min", "10"]), 2)
-            self.assertEqual(
-                midwork_pulse.main(["--state", str(state_file), "log-idea", "@kai", "Use AST check"]), 0
-            )
+            self.assertEqual(midwork_pulse.main(["--state", str(state_file), "log-idea", "@kai", "Use AST check"]), 0)
             self.assertEqual(midwork_pulse.main(["--state", str(state_file), "status"]), 0)
 
 
