@@ -10,6 +10,8 @@ const SECRET_PATTERNS = [
   { name: "github_pat", re: /\bghp_[A-Za-z0-9]{20,}\b/ },
   { name: "openai_key", re: /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/ },
   { name: "aws_access_key", re: /\bAKIA[0-9A-Z]{16}\b/ },
+  { name: "stripe_secret", re: /\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b/ },
+  { name: "webhook_secret", re: /\bwhsec_[A-Za-z0-9]{16,}\b/ },
   { name: "private_key", re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
 ];
 
