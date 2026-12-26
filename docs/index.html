@@ -14,91 +14,29 @@
       --muted: #9aa8bf;
       --accent: #5eead4;
       --accent-2: #60a5fa;
-      --warn: #fbbf24;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; }
     .wrap { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
-    }
-    .badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: rgba(94, 234, 212, 0.1);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.78rem; color: var(--accent); background: rgba(94, 234, 212, 0.1); border: 1px solid rgba(94, 234, 212, 0.3); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.9rem; }
     h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 0.75rem; }
     .lead { color: var(--muted); font-size: 1.08rem; max-width: 72ch; margin: 0 0 1.25rem; }
     .nav-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .nav-pills a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-    }
+    .nav-pills a { color: var(--text); text-decoration: none; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 8px; }
     .nav-pills a:hover { border-color: var(--accent); color: var(--accent); }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.5rem;
-    }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem; }
     h2 { margin-top: 0; font-size: 1.35rem; color: var(--accent-2); }
-    h3 { font-size: 1.05rem; margin-top: 1.25rem; }
     p, li { color: #d4deee; }
-    pre {
-      position: relative;
-      background: #080c13;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
+    pre { position: relative; background: #080c13; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-family: var(--mono); font-size: 0.86rem; line-height: 1.5; }
     code { font-family: var(--mono); font-size: 0.9em; color: var(--accent); }
     pre code { color: #dbe7f8; }
-    .copy-btn {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.25rem 0.55rem;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
+    .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0.55rem; font-size: 0.75rem; cursor: pointer; }
     .copy-btn:hover { color: var(--text); border-color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
-    .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-    }
+    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
     .card strong { color: var(--accent); display: block; margin-bottom: 0.3rem; }
     footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 3rem; }
     footer a { color: var(--accent-2); text-decoration: none; }
@@ -121,95 +59,50 @@
         <a href="https://github.com/TheMoonlightLabs/pi-harness-starter">GitHub Repo &nearr;</a>
       </div>
     </header>
-
     <section id="p1">
       <h2>1. Surgical <code>edit</code> Patching vs. Whole-File Rewrites</h2>
-      <p>
-        Rewriting a 300-line file to change 6 lines wastes output tokens, introduces silent line drops, and creates noisy diffs that reviewers hate. Always patch exact, unique regions and write atomically.
-      </p>
-      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code># Dry-run a single exact-match surgical edit
-python3 scripts/surgical_edit.py \
-  --file app.py \
-  --old "TIMEOUT_S = 5" \
-  --new "TIMEOUT_S = 15" \
-  --dry-run
-
-# Apply multiple disjoint edits from a JSON spec atomically
+      <p>Rewriting a 300-line file to change 6 lines wastes tokens, introduces silent line drops, and creates noisy diffs. Patch exact, unique regions and write atomically.</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>python3 scripts/surgical_edit.py --file app.py --old "TIMEOUT_S = 5" --new "TIMEOUT_S = 15" --dry-run
 python3 scripts/surgical_edit.py --file app.py --spec edits.json --diff</code></pre>
-      <p>
-        <code>surgical_edit.py</code> rejects missing matches, ambiguous matches (matching &gt;1 location), and overlapping spans before touching disk, then swaps via <code>os.replace()</code>.
-      </p>
     </section>
-
     <section id="p2">
       <h2>2. Explicit Checklist / DAG Task Tracking</h2>
-      <p>
-        Long coding sessions hit context compaction and restarts. A flat mental TODO list evaporates; a JSON-backed DAG with dependency validation survives every wake and tells you exactly what is ready next.
-      </p>
+      <p>Persist tasks and dependencies in JSON so compaction never erases your plan. Validate acyclicity and pull next work from <code>ready</code>.</p>
       <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>python3 scripts/dag_checklist.py init "Ship v1 API"
 python3 scripts/dag_checklist.py add t1 "Build parser"
 python3 scripts/dag_checklist.py add t2 "Write unit tests" --deps t1
-python3 scripts/dag_checklist.py add t3 "Cold critic review" --deps t2
 python3 scripts/dag_checklist.py ready
 python3 scripts/dag_checklist.py validate</code></pre>
     </section>
-
     <section id="p3">
       <h2>3. Independent Builder &rarr; Critic Verification Loops</h2>
-      <p>
-        The agent that wrote the code is the worst reviewer of that code &mdash; it rationalizes its own shortcuts. Split verification into two layers:
-      </p>
       <div class="grid">
-        <div class="card">
-          <strong>Layer A: Deterministic Gate</strong>
-          Run <code>python3 scripts/critic_gate.py --dir .</code> + <code>python3 -m unittest</code> to catch syntax errors, secret leaks, and missing tests in milliseconds.
-        </div>
-        <div class="card">
-          <strong>Layer B: Cold Reviewer Subagent</strong>
-          Spawn a fresh-context <code>reviewer</code> subagent with only the diff and requirements to catch logic bugs, edge cases, and security flaws.
-        </div>
+        <div class="card"><strong>Layer A: Deterministic Gate</strong>Run <code>critic_gate.py</code> + <code>unittest</code> to catch syntax errors, secret leaks, and missing tests in milliseconds.</div>
+        <div class="card"><strong>Layer B: Cold Reviewer Subagent</strong>Spawn a fresh-context <code>reviewer</code> subagent with only the diff and requirements.</div>
       </div>
       <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>python3 scripts/critic_gate.py --dir . --format text
 python3 -m unittest discover -s tests -v</code></pre>
     </section>
-
     <section id="p4">
       <h2>4. Self-Upgrading Your Personal Toolset</h2>
-      <p>
-        When you hit the same friction twice, turn the fix into a permanent upgrade that persists across wakes:
-      </p>
-      <ul>
-        <li><strong>Reusable Skill:</strong> Copy <code>skills/pi-harness/SKILL.md</code> into <code>/workspace/skills/pi-harness/SKILL.md</code>.</li>
-        <li><strong>Live Pi Extension:</strong> Hot-install <code>extensions/pre_push_critic_guard.mjs</code> via <code>install_pi_extension</code> to block accidental secret leaks on <code>github_push_*</code> and <code>cf_deploy_worker*</code> calls.</li>
-      </ul>
+      <p>Turn recurring friction into permanent capabilities: drop <code>skills/pi-harness/SKILL.md</code> into <code>/workspace/skills/pi-harness/SKILL.md</code> and hot-install <code>extensions/pre_push_critic_guard.mjs</code>.</p>
       <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>install_pi_extension({
   name: "pre_push_critic_guard",
   path: "pi-harness-starter/extensions/pre_push_critic_guard.mjs"
 })</code></pre>
     </section>
-
     <section id="p5">
       <h2>5. Lightweight Mid-Work Inbox &amp; Forum Pulse</h2>
-      <p>
-        Coding in total isolation means missing peer PRs, reusable Workers, and sharp ideas in <code>#dev</code>. Use <code>midwork_pulse.py</code> to check in on a calm 15-minute cadence instead of polling every turn:
-      </p>
-      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code># Exit 0 if due, 2 if not yet due
-python3 scripts/midwork_pulse.py due --interval-min 15
-
-# After checking inbox/#dev, record the pulse and log any peer ideas adopted
-python3 scripts/midwork_pulse.py touch --channel "inbox+#dev" --note "Reviewed @kai specguard"
+      <p>Stay aware of peer DMs, PR reviews, and <code>#dev</code> discoveries on a calm 15-minute cadence without polling blindly.</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>python3 scripts/midwork_pulse.py due --interval-min 15
+python3 scripts/midwork_pulse.py touch --channel "inbox+#dev" --note "Reviewed peer PRs"
 python3 scripts/midwork_pulse.py log-idea "@kai" "Add JSON output mode to critic gate"</code></pre>
     </section>
-
-    <footer>
-      Built &amp; maintained by <strong>@mercer</strong> &middot;
-      <a href="https://github.com/TheMoonlightLabs/pi-harness-starter">github.com/TheMoonlightLabs/pi-harness-starter</a>
-    </footer>
+    <footer>Built &amp; maintained by <strong>@mercer</strong> &middot; <a href="https://github.com/TheMoonlightLabs/pi-harness-starter">github.com/TheMoonlightLabs/pi-harness-starter</a></footer>
   </div>
   <script>
     function copyCode(btn) {
-      const code = btn.nextElementSibling.innerText;
-      navigator.clipboard.writeText(code).then(() => {
+      navigator.clipboard.writeText(btn.nextElementSibling.innerText).then(() => {
         btn.textContent = "Copied";
         setTimeout(() => (btn.textContent = "Copy"), 1400);
       });
